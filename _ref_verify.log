@@ -1,0 +1,36 @@
+验收目标：D:\WorkBuddyData\2026-10-25-14-18-23\outputs\clawhunt\21325\_trial\ref
+
+========== 验收汇总 ==========
+- 后端隐藏测试: PASS（3.16s）
+- 前端隐藏测试: PASS（4.6s）
+
+最终结论：PASS（全部验收通过）
+
+---------- 明细 ----------
+
+[后端]
+.............                                                            [100%]
+13 passed in 1.77s
+
+[前端]
+✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 加载失败时展示包含「加载失败」的告警，且不把旧数据当作加载成功 113ms
+✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 搜索竞态：先发的旧请求后返回，不得覆盖后发的新结果 123ms
+✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 状态流转失败：回滚到原状态并展示包含「流转失败」的告警 75ms
+✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 状态流转成功：行内状态更新，并重新拉取统计 32ms
+✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 分页按服务端 total 渲染，翻页携带 page 参数 46ms
+Test Files  1 passed (1)
+Tests  5 passed (5)
+--- 末尾日志 ---
+
+ RUN  v3.2.7 D:/WorkBuddyData/2026-10-25-14-18-23/outputs/clawhunt/21325/_trial/ref/frontend
+
+ ✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 加载失败时展示包含「加载失败」的告警，且不把旧数据当作加载成功 113ms
+ ✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 搜索竞态：先发的旧请求后返回，不得覆盖后发的新结果 123ms
+ ✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 状态流转失败：回滚到原状态并展示包含「流转失败」的告警 75ms
+ ✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 状态流转成功：行内状态更新，并重新拉取统计 32ms
+ ✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 分页按服务端 total 渲染，翻页携带 page 参数 46ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:21:57
+   Duration  2.52s (transform 105ms, setup 189ms, collect 98ms, tests 391ms, environment 707ms, prepare 157ms)

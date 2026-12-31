@@ -1,0 +1,218 @@
+验收目标：D:\WorkBuddyData\2026-10-25-14-18-23\outputs\clawhunt\21325\workspace
+
+========== 验收汇总 ==========
+- 后端隐藏测试: FAIL（4.38s）
+- 前端隐藏测试: FAIL（7.5s）
+
+最终结论：FAIL（存在未通过项）
+
+---------- 明细 ----------
+
+[后端]
+("pending", "completed"),
+            ("paid", "completed"),
+            ("completed", "shipped"),
+            ("completed", "cancelled"),
+            ("cancelled", "pending"),
+            ("cancelled", "paid"),
+        ],
+    )
+    def test_invalid_transitions_rejected_and_not_applied(client, start, bad):
+        order = make(client, status=start)
+        r = client.patch(f"/api/orders/{order['id']}/status", json={"to_status": bad})
+>       assert r.status_code == 409, f"{start}->{bad} 应返回 409，实际 {r.status_code} {r.text}"
+E       AssertionError: cancelled->pending 应返回 409，实际 200 {"id":1,"customer":"客户835a4aa5","amount_cents":1000,"status":"pending","created_at":"2026-12-30T08:25:41+00:00"}
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+..\..\verifier\test_backend_hidden.py:100: AssertionError
+______ test_invalid_transitions_rejected_and_not_applied[cancelled-paid] ______
+
+client = <starlette.testclient.TestClient object at 0x000002A413790F50>
+start = 'cancelled', bad = 'paid'
+
+    @pytest.mark.parametrize(
+        "start,bad",
+        [
+            ("pending", "shipped"),
+            ("pending", "completed"),
+            ("paid", "completed"),
+            ("completed", "shipped"),
+            ("completed", "cancelled"),
+            ("cancelled", "pending"),
+            ("cancelled", "paid"),
+        ],
+    )
+    def test_invalid_transitions_rejected_and_not_applied(client, start, bad):
+        order = make(client, status=start)
+        r = client.patch(f"/api/orders/{order['id']}/status", json={"to_status": bad})
+>       assert r.status_code == 409, f"{start}->{bad} 应返回 409，实际 {r.status_code} {r.text}"
+E       AssertionError: cancelled->paid 应返回 409，实际 200 {"id":1,"customer":"客户97db615e","amount_cents":1000,"status":"paid","created_at":"2026-12-30T08:25:41+00:00"}
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+..\..\verifier\test_backend_hidden.py:100: AssertionError
+____________ test_stats_excludes_cancelled_and_lists_all_statuses _____________
+
+client = <starlette.testclient.TestClient object at 0x000002A413839550>
+
+    def test_stats_excludes_cancelled_and_lists_all_statuses(client):
+        amounts = {"pending": 1000, "paid": 2500, "shipped": 3300, "completed": 4200, "cancelled": 5000}
+        for st, cents in amounts.items():
+            make(client, amount=cents, status=st)
+        make(client, amount=700, status="cancelled")
+    
+        body = client.get("/api/stats").json()
+        valid_total = 1000 + 2500 + 3300 + 4200
+>       assert body["total_amount_cents"] == valid_total, body
+E       AssertionError: {'total_amount_cents': 16700, 'by_status': {'cancelled': 2, 'completed': 1, 'paid': 1, 'pending': 1, ...}}
+E       assert 16700 == 11000
+
+..\..\verifier\test_backend_hidden.py:139: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\verifier\test_backend_hidden.py::test_pagination_offsets_and_total
+FAILED ..\..\verifier\test_backend_hidden.py::test_pagination_with_filters - ...
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[pending-shipped]
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[pending-completed]
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[paid-completed]
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[completed-shipped]
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[completed-cancelled]
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[cancelled-pending]
+FAILED ..\..\verifier\test_backend_hidden.py::test_invalid_transitions_rejected_and_not_applied[cancelled-paid]
+FAILED ..\..\verifier\test_backend_hidden.py::test_stats_excludes_cancelled_and_lists_all_statuses
+10 failed, 3 passed in 2.80s
+
+[前端]
+× tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 加载失败时展示包含「加载失败」的告警，且不把旧数据当作加载成功 1055ms
+× tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 搜索竞态：先发的旧请求后返回，不得覆盖后发的新结果 117ms
+× tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 状态流转失败：回滚到原状态并展示包含「流转失败」的告警 1089ms
+× tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 状态流转成功：行内状态更新，并重新拉取统计 1049ms
+✓ tests/_hidden_board.test.jsx > OrderBoard 隐藏验收 > 分页按服务端 total 渲染，翻页携带 page 参数 35ms
+Test Files  1 failed (1)
+Tests  4 failed | 1 passed (5)
+--- 末尾日志 ---
+""
+          />
+        </label>
+        <label>
+          状态筛选
+          <select>
+            <option
+              value=""
+            >
+              全部
+            </option>
+            <option
+              value="pending"
+            >
+              待付款
+            </option>
+            <option
+              value="paid"
+            >
+              已付款
+            </option>
+            <option
+              value="shipped"
+            >
+              已发货
+            </option>
+            <option
+              value="completed"
+            >
+              已完成
+            </option>
+            <option
+              value="cancelled"
+            >
+              已取消
+            </option>
+          </select>
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              编号
+            </th>
+            <th>
+              客户
+            </th>
+            <th>
+              金额
+            </th>
+            <th>
+              状态
+            </th>
+            <th>
+              操作
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              7
+            </td>
+            <td>
+              客户丙
+            </td>
+            <td>
+              ¥100.00
+            </td>
+            <td>
+              已付款
+            </td>
+            <td>
+              <button
+                type="button"
+              >
+                标记为已发货
+              </button>
+              <button
+                type="button"
+              >
+                标记为已取消
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <footer
+        class="pager"
+      >
+        <button
+          disabled=""
+          type="button"
+        >
+          上一页
+        </button>
+        <span>
+          第 
+          1
+           / 
+          1
+           页
+        </span>
+        <button
+          disabled=""
+          type="button"
+        >
+          下一页
+        </button>
+      </footer>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/_hidden_board.test.jsx:189:18
+    187|       expect(within(currentRow).getByText("已付款")).toBeTruthy();
+    188|     });
+    189|     await screen.findByText("有效金额 ¥250.00");
+       |                  ^
+    190|     expect(statsCalls).toBeGreaterThanOrEqual(2);
+    191|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
